@@ -80,6 +80,10 @@ export function showAuth(mode,opts={},msg=''){
    }else if(mode==='signup'){
     const {data,error}=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:back()}});
     if(error)throw error;
+    // Supabase won't say an email is already registered (that would let anyone probe which emails have accounts):
+    // a confirmed account signing up again comes back as a "success" with no new identity attached. Catch that
+    // here so people are told to sign in instead of waiting for a confirmation email that will never arrive.
+    if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)return showAuth('signin',{},'That email already has an account. Sign in, or use "Forgot password?" if you don’t remember it.');
     // Email confirmation is on, so there is no session until the link is opened.
     if(!data.session)return showAuth('signin',{},'Check your email to confirm your account, then sign in.'),$('#am').classList.add('ok');
    }else if(mode==='forgot'){

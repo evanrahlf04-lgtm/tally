@@ -52,8 +52,10 @@ function tax(t){
  if(typeof t.track==='boolean')o.track=t.track;
  if(typeof t.th==='boolean')o.th=t.th;
  if(['8','osd','full'].includes(t.fopt))o.fopt=t.fopt;
- ['gross','dm','abs','ob'].forEach(k=>put(o,k,num(t[k],0,MAXN,undefined)));
+ ['gross','dm','abs','ob','absentDays'].forEach(k=>put(o,k,num(t[k],0,MAXN,undefined)));
  put(o,'mw',int(t.mw,1,12,undefined));
+ put(o,'workDays',int(t.workDays,1,31,undefined));
+ if(t.workMode==='custom')o.workMode=t.workMode;
  if(isObj(t.cut)){const c={};['sss','ph','pi','tax'].forEach(k=>{if(['split','15','30'].includes(t.cut[k]))c[k]=t.cut[k]});o.cut=c}
  return o}
 
