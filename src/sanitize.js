@@ -56,7 +56,7 @@ function tax(t){
  put(o,'mw',int(t.mw,1,12,undefined));
  put(o,'workDays',int(t.workDays,1,31,undefined));
  if(t.workMode==='custom')o.workMode=t.workMode;
- if(isObj(t.cut)){const c={};['sss','ph','pi','tax'].forEach(k=>{if(['split','15','30'].includes(t.cut[k]))c[k]=t.cut[k]});o.cut=c}
+ if(isObj(t.cut)){const c={};['sss','ph','pi','tax','abs'].forEach(k=>{if(['split','15','30'].includes(t.cut[k]))c[k]=t.cut[k]});o.cut=c}
  return o}
 
 export function clean(d){
