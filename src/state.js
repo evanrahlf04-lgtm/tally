@@ -29,7 +29,7 @@ function norm(old){const t=Object.assign({},old||S.tax||{});
  if(t.link===undefined){if(S.income>0){if(!(t.gross>0))t.gross=S.income;t.link=false}else t.link=true}
  // Bills used to be categories with a due day. Move them into their own list once.
  if(!Array.isArray(S.bills)){const nk=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;S.bills=(S.cats||[]).filter(c=>c.due>0&&c.budget>0).map(c=>({id:'b'+c.id,name:c.name,amount:c.budget,rep:'monthly',due:c.due,catId:c.id,from:(S.tx||[]).filter(t=>t.catId===c.id).map(t=>t.date.slice(0,7)).sort()[0]||nk,lg:1}));(S.cats||[]).forEach(c=>{c.due=0})}
- S.tax=Object.assign({mode:'employee',track:false,fopt:'8',link:true,gross:0,th:true,dm:0,mw:12,abs:0,ob:0},t);
+ S.tax=Object.assign({mode:'employee',track:false,fopt:'8',link:true,gross:0,th:true,dm:0,mw:12,ob:0},t);
  // What the budget starts from: 'amount' (money you start with, as a running balance or repeated monthly) or 'salary' (take-home pay each month).
  // Older data: salary if it was following take-home pay, otherwise a fixed monthly amount; brand new accounts start with a starting amount.
  if(S.base!=='amount'&&S.base!=='salary'){const fresh=!S.income&&!(S.tx&&S.tx.length)&&!(S.pay&&S.pay.length);

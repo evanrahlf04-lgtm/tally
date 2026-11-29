@@ -52,7 +52,7 @@ function tax(t){
  if(typeof t.track==='boolean')o.track=t.track;
  if(typeof t.th==='boolean')o.th=t.th;
  if(['8','osd','full'].includes(t.fopt))o.fopt=t.fopt;
- ['gross','dm','abs','ob','absentDays'].forEach(k=>put(o,k,num(t[k],0,MAXN,undefined)));
+ ['gross','dm','ob','absentDays'].forEach(k=>put(o,k,num(t[k],0,MAXN,undefined)));
  put(o,'mw',int(t.mw,1,12,undefined));
  put(o,'workDays',int(t.workDays,1,31,undefined));
  if(t.workMode==='custom')o.workMode=t.workMode;
